@@ -5,8 +5,8 @@
   var KEY = "xlangPreference";
   function norm(s) { return String(s || "").toLowerCase().replace("_", "-").split("-")[0]; }
   function cleanPath(p) { return p.replace(/\/index\.html$/, "/"); }
-  function getPref() { try { return norm(localStorage.getItem(KEY)); } catch (e) { return ""; } }
-  function setPref(code) { try { localStorage.setItem(KEY, code); } catch (e) {} }
+  function getPref() { try { return norm(localStorage.getItem(KEY)); } catch { return ""; } }
+  function setPref(code) { try { localStorage.setItem(KEY, code); } catch { /* localStorage недоступен */ } }
   function go(code) {
     var u = new URL(urls[code], location.href);
     location.replace(u.pathname + location.search + location.hash);
@@ -30,7 +30,7 @@
       for (var code in urls) {
         if (cleanPath(new URL(urls[code]).pathname) === p) { setPref(code); break; }
       }
-    } catch (err) {}
+    } catch { /* некорректный URL */ }
   });
 
   // Автоматически перенаправляем только с русской (основной) версии страницы.
