@@ -23,6 +23,8 @@
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
+    // Запоминаем только выбор в языковом меню, а не клик по логотипу/ «Главная».
+    if (!a.hasAttribute("hreflang") && !a.closest(".xlang__menu, .lang-menu, .lang-switch__menu")) return;
     try {
       var aurl = new URL(a.href, location.href);
       if (aurl.origin !== location.origin) return; // не путать с ссылками на другие сайты
